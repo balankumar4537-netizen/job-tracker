@@ -1,0 +1,276 @@
+/* -------------------- FULL THEME: DARK BG + LIGHT CONTAINERS + DARK BUTTONS -------------------- */
+
+/* ====== THEME VARIABLES (perfect match) ====== */
+:root{
+  /* Background & surfaces */
+  --bg: #0e1626;         /* dark navy page background */
+  --container: #ffffff;  /* white main card */
+  --panel: #f5f8ff;      /* soft light-blue panels (forms / inner areas) */
+
+  /* TEXT: split for outside / inside containers */
+  --text-light: #eef3ff;     /* for text on dark background (topbar, footer, body-level) */
+  --text-dark: #1b2b45;      /* for text on light containers (cards, panels) */
+
+  /* Muted variants */
+  --muted-light: #a9b7d1;    /* muted on dark bg */
+  --muted-dark: #6f7c96;     /* muted on light bg */
+
+  /* Borders & shadows */
+  --border: rgba(255,255,255,0.06);
+  --shadow-1: 0 6px 16px rgba(0,0,0,0.35);
+  --shadow-2: 0 12px 32px rgba(0,0,0,0.45);
+
+  /* Buttons / accents */
+  --accent-dark: #1a3d87;    /* dark button gradient start */
+  --accent-dark-2: #2453b8;  /* dark button gradient end */
+  --accent-outline: #346dff; /* focus / outline accent */
+
+  --danger: #ff4d4d;
+
+  /* generic */
+  --radius: 14px;
+  --gap: 16px;
+  --content-max: 980px;
+
+  font-family: Inter, "Segoe UI", system-ui, Roboto, -apple-system, "Helvetica Neue", Arial;
+  line-height:1.35;
+}
+
+/* ====== BASE RESET ====== */
+*{ box-sizing: border-box; }
+html,body{ height:100%; margin:0; padding:0; background:var(--bg); color:var(--text-light); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+a{ color:inherit; text-decoration:none; }
+
+/* Make default text outside container use the light color */
+body, .topbar, .footer { color: var(--text-light); }
+
+/* ====== PAGE LAYOUT ====== */
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px;
+  background:var(--bg);
+}
+
+.container{
+  width:100%;
+  max-width:var(--content-max);
+  padding:20px;
+}
+
+/* ====== TOPBAR ====== */
+/* topbar sits outside the white container so keep text-light */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.logoWrap{ display:flex; align-items:center; gap:12px; }
+.titleWrap .title{
+  font-size:20px;
+  font-weight:800;
+  color:var(--text-light);  /* outside container */
+}
+.titleWrap .subtitle{
+  margin-top:4px;
+  color:var(--muted-light); /* outside container muted */
+  font-size:13px;
+}
+
+/* top-right badge (outside) */
+.topRight{ display:flex; align-items:center; gap:10px; }
+.userBadge{
+  padding:8px 12px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#082234,#061824);
+  border:1px solid var(--border);
+  color:var(--text-light);
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:var(--shadow-1);
+}
+
+/* ====== MAIN CARD ====== */
+/* The main container is light; use text-dark inside it */
+.card{
+  border-radius:var(--radius);
+  padding:22px;
+  background:var(--container);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-2);
+  color: var(--text-dark); /* default for content inside card */
+}
+
+/* Ensure inner headings and muted text use the dark variants */
+.card .panel-title, .card .panel-sub, .card .muted, .card .small { color: var(--muted-dark); }
+.card .panel-title { color: var(--text-dark); }
+
+/* ====== PANELS ====== */
+.panel{ margin-bottom:18px; }
+.panel-title{
+  font-size:18px;
+  font-weight:700;
+  margin:0 0 6px 0;
+  color: var(--text-dark);
+}
+.panel-sub{ color:var(--muted-dark); font-size:13px; margin:0 0 12px 0; }
+
+/* ====== INPUTS / SELECT / TEXTAREA (inside light panels) ====== */
+input, select, textarea {
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(27,43,69,0.06);
+  background: var(--panel);
+  color: var(--text-dark);
+  font-size:14px;
+  margin-top:12px;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .08s ease;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+input::placeholder, textarea::placeholder { color:#94a6c3; }
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-outline);
+  box-shadow: 0 8px 30px rgba(52,109,255,0.06), 0 0 0 4px rgba(52,109,255,0.05) inset;
+  transform: translateY(-1px);
+}
+
+/* multiline */
+textarea { min-height:96px; resize:vertical; }
+
+/* ====== BUTTONS (dark primary buttons) ====== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  border:1px solid transparent;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  user-select:none;
+}
+
+/* primary buttons should be dark and strong on top of white container */
+.btn.primary{
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent-dark-2));
+  color: #fff;
+  box-shadow: 0 10px 34px rgba(36,83,184,0.14);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.btn.primary:hover{ transform:translateY(-2px); box-shadow: 0 14px 40px rgba(36,83,184,0.18); }
+
+/* ghost / outline for secondary actions */
+.btn.ghost{
+  background: transparent;
+  border:1px solid rgba(27,43,69,0.06);
+  color: var(--text-dark);
+}
+.btn.outline{
+  background:transparent;
+  border:1px solid var(--accent-outline);
+  color:var(--accent-outline);
+}
+.btn.subtle{
+  background:var(--panel);
+  border:1px solid rgba(27,43,69,0.04);
+  color:var(--accent-outline);
+}
+.btn.tiny{ padding:6px 8px; font-size:13px; }
+
+/* action groups */
+.actions{ display:flex; gap:10px; margin-top:14px; }
+.actions.small{ gap:8px; margin-top:12px; justify-content:flex-end; }
+
+/* ====== CREATE AREA (panel inside the card) ====== */
+.create-area{
+  background: var(--panel);
+  border:1px solid rgba(27,43,69,0.04);
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:14px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+
+/* grid inputs */
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:720px){ .grid{ grid-template-columns:1fr; } }
+
+/* ====== LIST & CARDS ====== */
+.list{ display:flex; flex-direction:column; gap:14px; margin-top:14px; }
+
+.empty{
+  text-align:center;
+  padding:14px;
+  background: var(--panel);
+  border:1px solid rgba(27,43,69,0.04);
+  border-radius:12px;
+  color: var(--muted-dark);
+}
+
+/* each application card (inside the light container) */
+.app-card{
+  background: var(--container);
+  border:1px solid rgba(27,43,69,0.04);
+  border-radius:12px;
+  padding:16px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.04);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.app-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(2,6,23,0.06);
+}
+
+/* left content inside a card uses dark text */
+.left{ flex:1; min-width:0; color:var(--text-dark); }
+.company{ font-size:16px; font-weight:800; color:var(--text-dark); }
+.role{ margin-top:6px; color:var(--muted-dark); font-size:13px; }
+.meta{ margin-top:10px; font-size:13px; color:#6b86b0; }
+.notes{ margin-top:8px; color:#20334a; font-size:13px; opacity:0.95; }
+
+/* right actions column */
+.right{ display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+
+/* ====== FOOTER (outside container, keep light text) ====== */
+.footer{
+  margin-top:18px;
+  text-align:center;
+  color:var(--text-light);
+  font-size:13px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width:940px){
+  .container{ padding:12px; }
+  .page{ padding:18px; }
+  .topbar{ flex-direction:column; align-items:flex-start; gap:14px; }
+  .topRight{ margin-left:auto; }
+  .card{ padding:18px; }
+}
+
+/* ====== ACCESSIBILITY ====== */
+:focus{ outline:none; }
+:focus-visible{ box-shadow: 0 6px 22px rgba(52,109,255,0.10); border-radius:10px; }
+
+/* tiny UI transitions */
+.userBadge, .btn { transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease; }
